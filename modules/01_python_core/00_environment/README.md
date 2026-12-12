@@ -25,9 +25,10 @@ Run `uv run python modules/01_python_core/00_environment/example.py` to print st
 Начинающим с нуля: [выражения, ветвления, циклы, первая функция и import](basics.md)
 → [маленькая самостоятельная задача](practice/README.md).
 
-Verify the two commands above, then continue with [Object Model](../01_object_model/README.md)
-and [Collections](../02_collections/README.md). Use the [module practice map](../README.md#practice-map)
-after the corresponding lessons, not instead of their explanations.
+После разминки запусти [первую модель поддержки](../../../projects/support_copilot/first_model/README.md).
+Проверь, как она обрабатывает вопрос о возврате денег. Следующее занятие начни с
+[Object Model](../01_object_model/README.md) и [Collections](../02_collections/README.md).
+Дальше используй [навигатор](../../../docs/route-index.md).
 
 ## Self-check
 

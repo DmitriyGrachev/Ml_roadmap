@@ -23,21 +23,24 @@ The local LangGraph example explicitly disables LangSmith tracing and needs no t
 
 Open the repository directory in PyCharm. In the project interpreter settings, choose the existing interpreter at `.venv\Scripts\python.exe`. For every run configuration, set the working directory to the repository root rather than an individual lesson folder.
 
-## 4. Validate and test the repository
+## 4. Проверка перед первым занятием
 
 ```powershell
 uv run python scripts/learn.py validate-env
-uv run pytest
+uv run python scripts/learn.py next applied-ai
+uv run python -m projects.support_copilot.first_model.demo
 ```
 
-The untouched exercise helper reports an expected-incomplete result. That is an intentional learner-facing state, not a solved exercise or a suppressed test failure.
+Последняя команда обучает небольшую модель на CPU и печатает ошибки. Никаких весов или ключей она не требует. Общий прогон всех тестов для первого занятия не нужен.
 
-## 5. Start the roadmap
+## 5. Как продолжить
 
-The first lesson is [Environment and workflow](../modules/01_python_core/00_environment/README.md).
-Continue with [Object Model](../modules/01_python_core/01_object_model/README.md)
-and [Collections](../modules/01_python_core/02_collections/README.md). The first coding exercise after these lessons is
-[Detect duplicate transactions](../modules/01_python_core/02_collections/exercises/detect_duplicates/README.md).
+Пройди [первое занятие](../projects/support_copilot/first_model/README.md). Оно объединяет
+[проверку окружения](../modules/01_python_core/00_environment/README.md),
+[первый цикл](../modules/01_python_core/00_environment/practice/README.md) и анализ ошибок.
+Отметь завершённые пункты в [чеклисте](../progress.md). Затем переходи к
+[объектам](../modules/01_python_core/01_object_model/README.md) и
+[коллекциям](../modules/01_python_core/02_collections/README.md).
 
 List the implemented catalog entries with `uv run python scripts/learn.py list`, run an item's tests
 with `uv run python scripts/learn.py test python-collections`, and review the manual checklist with
@@ -48,7 +51,7 @@ with `uv run python scripts/learn.py test python-collections`, and review the ma
 ```powershell
 uv run ruff check .
 uv run ruff format --check .
-uv run mypy
+uv run --group migrations python -m mypy
 ```
 
 Return to the [repository overview](../README.md) for the workflow and roadmap.
