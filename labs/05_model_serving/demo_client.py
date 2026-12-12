@@ -265,6 +265,7 @@ async def bounded_batch(
     *,
     concurrency: int = 1,
     config: ClientConfig = DEFAULT_CONFIG,
+    clock: Callable[[], float] = time.perf_counter,
 ) -> tuple[QueuedResult, ...]:
     """Finite batch (1..8), active requests (1..2), deadline includes local queue."""
     if type(concurrency) is not int or concurrency not in (1, 2) or not 1 <= len(prompts) <= 8:
@@ -273,20 +274,22 @@ async def bounded_batch(
     for prompt in prompts:
         _validate_request(model, prompt)
     semaphore = asyncio.Semaphore(concurrency)
+    # All prompts enter the queue together, before the event loop schedules workers.
+    queued = clock()
+    deadline = asyncio.get_running_loop().time() + config.deadline_s
 
     async def one(prompt: str) -> QueuedResult:
-        queued = time.monotonic()
         try:
-            async with asyncio.timeout(config.deadline_s):
+            async with asyncio.timeout_at(deadline):
                 await semaphore.acquire()
         except TimeoutError:
-            elapsed = (time.monotonic() - queued) * 1000
+            elapsed = (clock() - queued) * 1000
             return QueuedResult(
                 elapsed,
                 StreamResult("deadline", "", "deadline", None, 0.0, (), None, None, None),
             )
         try:
-            queue_ms = (time.monotonic() - queued) * 1000
+            queue_ms = (clock() - queued) * 1000
             remaining = config.deadline_s - queue_ms / 1000
             if remaining <= 0:
                 return QueuedResult(

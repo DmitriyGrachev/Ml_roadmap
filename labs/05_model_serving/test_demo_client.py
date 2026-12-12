@@ -379,6 +379,36 @@ async def test_whole_response_budget_bounds_many_small_records() -> None:
 
 
 @pytest.mark.asyncio(loop_scope="module")
+async def test_batch_counts_delay_before_a_worker_first_runs() -> None:
+    clock = Clock()
+    requests: list[httpx.Request] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        # A synchronous response can finish before the next task even starts.
+        requests.append(request)
+        clock.now = 0.125
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/event-stream"},
+            stream=Stream([chunk("ok"), b"data: [DONE]\n\n"]),
+        )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+        first, second = await api().bounded_batch(
+            client,
+            "http://127.0.0.1/v1",
+            "local-qwen",
+            ["first", "second"],
+            config=api().ClientConfig(deadline_s=0.1),
+            clock=clock,
+        )
+    assert first.result.text == "ok"
+    assert second.queue_ms == 125
+    assert second.result.status == "deadline"
+    assert len(requests) == 1
+
+
+@pytest.mark.asyncio(loop_scope="module")
 async def test_bounded_batch_limits_active_calls_and_queue_deadline() -> None:
     active = peak = 0
 
