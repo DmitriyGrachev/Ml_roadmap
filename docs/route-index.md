@@ -91,94 +91,94 @@
 | 63 | [Стабильность обучения и условный paired bootstrap](../modules/03_data_foundations/exercises/training_stability/README.md) | `data-training-stability` | ✓ | ✓ |
 | 64 | [Независимый проект: качество вина на внешних tabular данных](../projects/external_tabular/README.md) | `ml-external-tabular` | ✓ | ✓ |
 
-## Остальной Python и backend, можно параллельно
-
-| № | Задание | ID | ML | NLP |
-|---:|---|---|:---:|:---:|
-| 65 | [Group transaction amounts by user](../modules/01_python_core/02_collections/exercises/group_by_user/README.md) | `python-group-by-user` | ✓ | ✓ |
-| 66 | [Count payment providers](../modules/01_python_core/02_collections/exercises/provider_frequency/README.md) | `python-provider-frequency` | ✓ | ✓ |
-| 67 | [Sort payments with multiple keys](../modules/01_python_core/02_collections/exercises/sort_payments/README.md) | `python-sort-payments` | ✓ | ✓ |
-| 68 | [Filter and project event records](../modules/01_python_core/02_collections/exercises/filter_project_events/README.md) | `python-filter-project-events` | ✓ | ✓ |
-| 69 | [Slice transaction windows](../modules/01_python_core/02_collections/exercises/slice_windows/README.md) | `python-slice-windows` | ✓ | ✓ |
-| 70 | [Unpack settlement records safely](../modules/01_python_core/02_collections/exercises/unpack_settlements/README.md) | `python-unpack-settlements` | ✓ | ✓ |
-| 71 | [Review Java-shaped transaction grouping](../modules/01_python_core/02_collections/code_review/java_shaped_grouping/README.md) | `python-review-java-shaped-grouping` | ✓ | ✓ |
-| 72 | [Build a configurable transaction filter](../modules/01_python_core/03_functions/exercises/configurable_filter/README.md) | `python-configurable-filter` | ✓ | ✓ |
-| 73 | [Combine provider responses](../modules/01_python_core/03_functions/exercises/combine_responses/README.md) | `python-combine-responses` | ✓ | ✓ |
-| 74 | [Debug leaking audit tags](../modules/01_python_core/03_functions/debugging/mutable_defaults/README.md) | `python-debug-mutable-defaults` | ✓ | ✓ |
-| 75 | [Review a stateful report builder](../modules/01_python_core/03_functions/code_review/stateful_report/README.md) | `python-review-stateful-report` | ✓ | ✓ |
-| 76 | [Delegate through a payment-processor protocol](../modules/01_python_core/04_typing/exercises/payment_processor_protocol/README.md) | `python-payment-processor-protocol` | ✓ | ✓ |
-| 77 | [Build a transaction analytics report](../modules/01_python_core/mini_features/transaction_report/README.md) | `python-transaction-report` | ✓ | ✓ |
-| 78 | [Data modeling](../modules/01_python_core/05_data_modeling/README.md) | `python-data-modeling` | ✓ | ✓ |
-| 79 | [Model an immutable payment](../modules/01_python_core/05_data_modeling/exercises/payment_model/README.md) | `python-payment-model` | ✓ | ✓ |
-| 80 | [Export JSON atomically](../modules/01_python_core/06_exceptions_io/exercises/json_export/README.md) | `python-json-export` | ✓ | ✓ |
-| 81 | [Iterators and generators](../modules/01_python_core/07_iterators_generators/README.md) | `python-generators` | ✓ | ✓ |
-| 82 | [Debug an exhausted amount iterator](../modules/01_python_core/07_iterators_generators/debugging/iterator_exhaustion/README.md) | `python-debug-iterator-exhaustion` | ✓ | ✓ |
-| 83 | [Stream NDJSON transactions lazily](../modules/01_python_core/07_iterators_generators/exercises/stream_transactions/README.md) | `python-stream-transactions` | ✓ | ✓ |
-| 84 | [Decorators](../modules/01_python_core/08_decorators/README.md) | `python-decorators` | ✓ | ✓ |
-| 85 | [Retry selected gateway failures](../modules/01_python_core/08_decorators/exercises/retry_gateway/README.md) | `python-retry-gateway` | ✓ | ✓ |
-| 86 | [Test one provider interaction](../modules/01_python_core/09_testing/exercises/mock_provider/README.md) | `python-mock-provider` | ✓ | ✓ |
-| 87 | [asyncio](../modules/01_python_core/10_asyncio/README.md) | `python-asyncio` | ✓ | ✓ |
-| 88 | [Fetch quotes concurrently](../modules/01_python_core/10_asyncio/exercises/fetch_quotes/README.md) | `python-fetch-quotes` | ✓ | ✓ |
-| 89 | [Merge calendar intervals](../modules/01_python_core/exercises/calendar_intervals/README.md) | `python-calendar-intervals` | ✓ | ✓ |
-| 90 | [Build a word index](../modules/01_python_core/exercises/word_index/README.md) | `python-word-index` | ✓ | ✓ |
-| 91 | [Batch a one-shot stream](../modules/01_python_core/exercises/paged_stream/README.md) | `python-paged-stream` | ✓ | ✓ |
-| 92 | [Async lifecycle: кто завершает оставшуюся работу](../modules/01_python_core/exercises/async_lifecycle/README.md) | `python-async-lifecycle` | ✓ | ✓ |
-| 93 | [Bound concurrent station fetches](../modules/01_python_core/exercises/bounded_fetch/README.md) | `python-bounded-fetch` | ✓ | ✓ |
-| 94 | [Доставка src-layout пакета и единый preprocessing](../modules/01_python_core/exercises/package_delivery/README.md) | `python-package-delivery` | ✓ | ✓ |
-
-## Разработка сервисов
-
-| № | Задание | ID | ML | NLP |
-|---:|---|---|:---:|:---:|
-| 95 | [01 — FastAPI application and routers](../modules/02_python_backend/01_fastapi/README.md) | `backend-fastapi` | ✓ | ✓ |
-| 96 | [02 — Pydantic request and response models](../modules/02_python_backend/02_pydantic/README.md) | `backend-pydantic` | ✓ | ✓ |
-| 97 | [Exercise — Transaction contract](../modules/02_python_backend/02_pydantic/exercises/transaction_contract/README.md) | `backend-transaction-contract` | ✓ | ✓ |
-| 98 | [03 — Dependencies and service boundaries](../modules/02_python_backend/03_architecture_dependencies/README.md) | `backend-architecture` | ✓ | ✓ |
-| 99 | [Exercise — Explicit payment router](../modules/02_python_backend/03_architecture_dependencies/exercises/payment_router/README.md) | `backend-payment-router` | ✓ | ✓ |
-| 100 | [04 — Settings, errors, and structured logs](../modules/02_python_backend/04_config_errors_logging/README.md) | `backend-config-errors` | ✓ | ✓ |
-| 101 | [Exercise — Payment error mapping](../modules/02_python_backend/04_config_errors_logging/exercises/error_mapping/README.md) | `backend-error-mapping` | ✓ | ✓ |
-| 102 | [05 — Async endpoints and I/O boundaries](../modules/02_python_backend/05_async_endpoints/README.md) | `backend-async` | ✓ | ✓ |
-| 103 | [Exercise — Concurrent provider fan-out](../modules/02_python_backend/05_async_endpoints/exercises/provider_fanout/README.md) | `backend-provider-fanout` | ✓ | ✓ |
-| 104 | [SQL foundations: latest valid measurements](../modules/02_python_backend/exercises/sql_foundations/README.md) | `backend-sql-foundations` | ✓ | ✓ |
-| 105 | [06 — SQLAlchemy 2.x models and sessions](../modules/02_python_backend/06_sqlalchemy/README.md) | `backend-sqlalchemy` | ✓ | ✓ |
-| 106 | [Exercise — Transaction repository](../modules/02_python_backend/06_sqlalchemy/exercises/transaction_repository/README.md) | `backend-transaction-repository` | ✓ | ✓ |
-| 107 | [07 — PostgreSQL configuration and persistence](../modules/02_python_backend/07_postgresql/README.md) | `backend-postgresql` | ✓ | ✓ |
-| 108 | [Exercise — Daily currency totals](../modules/02_python_backend/07_postgresql/exercises/postgres_query/README.md) | `backend-postgres-query` | ✓ | ✓ |
-| 109 | [08 — API, service, repository, and integration tests](../modules/02_python_backend/08_api_integration_testing/README.md) | `backend-testing` | ✓ | ✓ |
-| 110 | [Code review — Isolate an API test fixture](../modules/02_python_backend/08_api_integration_testing/exercises/api_test_review/README.md) | `backend-api-test-review` | ✓ | ✓ |
-| 111 | [09 — Docker runtime packaging](../modules/02_python_backend/09_docker_delivery/README.md) | `backend-docker` | ✓ | ✓ |
-| 112 | [Search a library catalog](../modules/02_python_backend/exercises/library_search/README.md) | `backend-library-search` | ✓ | ✓ |
-| 113 | [Build a room booking API](../modules/02_python_backend/exercises/room_booking_api/README.md) | `backend-room-booking-api` | ✓ | ✓ |
-| 114 | [Serve a conditional document](../modules/02_python_backend/exercises/conditional_cache/README.md) | `backend-conditional-cache` | ✓ | ✓ |
-| 115 | [Store equipment with SQLAlchemy](../modules/02_python_backend/exercises/equipment_repository/README.md) | `backend-equipment-repository` | ✓ | ✓ |
-| 116 | [Аналитический SQL на событиях и поддержке](../modules/02_python_backend/exercises/analytics_sql/README.md) | `backend-analytics-sql` | ✓ | ✓ |
-| 117 | [Alembic: заполненная база, backfill и возврат схемы](../modules/02_python_backend/exercises/schema_migrations/README.md) | `backend-schema-migrations` | ✓ | ✓ |
-| 118 | [Banking AI Lab](../projects/banking_ai_lab/README.md) | `banking-ai-lab` | ✓ | ✓ |
-
 ## Эксперименты и нейросети
 
 | № | Задание | ID | ML | NLP |
 |---:|---|---|:---:|:---:|
-| 119 | [MLflow и ограниченный поиск экспериментов](../projects/document_intelligence_lab/experiment_management/README.md) | `ml-experiment-management` | ✓ | ✓ |
-| 120 | [Лабораторная 01 — основы PyTorch](../labs/01_pytorch_foundations/README.md) | `lab-pytorch` | ✓ | ✓ |
-| 121 | [Оптимизаторы и регуляризация в PyTorch](../labs/07_neural_networks/optimization/README.md) | `dl-optimization` | ✓ | ✓ |
-| 122 | [Распознавание цифр с помощью CNN](../labs/07_neural_networks/cnn/README.md) | `dl-cnn` | ✓ | ✓ |
-| 123 | [Продолжение той же траектории обучения](../labs/01_pytorch_foundations/exercises/resume_training/README.md) | `lab-training-resume` | ✓ | ✓ |
-| 124 | [Контроль №3 — расследование обучения](../labs/01_pytorch_foundations/debugging/README.md) | `lab-training-diagnostics` | ✓ | ✓ |
-| 125 | [Эффективность обучения и logical batch](../labs/01_pytorch_foundations/exercises/training_efficiency/README.md) | `lab-training-efficiency` | ✓ | ✓ |
+| 65 | [Data modeling](../modules/01_python_core/05_data_modeling/README.md) | `python-data-modeling` | ✓ | ✓ |
+| 66 | [Iterators and generators](../modules/01_python_core/07_iterators_generators/README.md) | `python-generators` | ✓ | ✓ |
+| 67 | [MLflow и ограниченный поиск экспериментов](../projects/document_intelligence_lab/experiment_management/README.md) | `ml-experiment-management` | ✓ | ✓ |
+| 68 | [Лабораторная 01 — основы PyTorch](../labs/01_pytorch_foundations/README.md) | `lab-pytorch` | ✓ | ✓ |
+| 69 | [Оптимизаторы и регуляризация в PyTorch](../labs/07_neural_networks/optimization/README.md) | `dl-optimization` | ✓ | ✓ |
+| 70 | [Распознавание цифр с помощью CNN](../labs/07_neural_networks/cnn/README.md) | `dl-cnn` | ✓ | ✓ |
+| 71 | [Продолжение той же траектории обучения](../labs/01_pytorch_foundations/exercises/resume_training/README.md) | `lab-training-resume` | ✓ | ✓ |
+| 72 | [Контроль №3 — расследование обучения](../labs/01_pytorch_foundations/debugging/README.md) | `lab-training-diagnostics` | ✓ | ✓ |
+| 73 | [Эффективность обучения и logical batch](../labs/01_pytorch_foundations/exercises/training_efficiency/README.md) | `lab-training-efficiency` | ✓ | ✓ |
 
 ## Тексты, Transformer и адаптация
 
 | № | Задание | ID | ML | NLP |
 |---:|---|---|:---:|:---:|
-| 126 | [Лабораторная 02 — модели Hugging Face](../labs/02_huggingface_models/README.md) | `lab-huggingface` | ✓ | ✓ |
-| 127 | [Бюджет дообучения и охват данных](../labs/02_huggingface_models/epoch_budget/README.md) | `lab-epoch-budget` | ✓ | ✓ |
-| 128 | [Механика attention: маски и градиенты](../labs/02_huggingface_models/attention_mechanics/README.md) | `lab-attention-mechanics` | ✓ | ✓ |
-| 129 | [Свой Transformer для предсказания следующего символа](../labs/08_small_transformer/01_causal_lm/README.md) | `dl-tiny-transformer` | ✓ | ✓ |
-| 130 | [Что на самом деле экономит INT8](../labs/08_small_transformer/02_quantization/README.md) | `dl-quantization` | ✓ | ✓ |
-| 131 | [Trainer и Datasets: проверяемый цикл обучения](../labs/02_huggingface_models/trainer_workflow/README.md) | `lab-hf-trainer-workflow` | ✓ | ✓ |
-| 132 | [Самостоятельно: воспроизведите эксперимент с объявлениями](../projects/document_intelligence_lab/part_a1/exercise/README.md) | `document-a1-reproduction` | ✓ | ✓ |
-| 133 | [Независимый проект: TF-IDF, frozen и adapted pretrained encoder](../projects/document_intelligence_lab/external_model_study/README.md) | `document-external-model-study` | ✓ | ✓ |
+| 74 | [Лабораторная 02 — модели Hugging Face](../labs/02_huggingface_models/README.md) | `lab-huggingface` | ✓ | ✓ |
+| 75 | [Бюджет дообучения и охват данных](../labs/02_huggingface_models/epoch_budget/README.md) | `lab-epoch-budget` | ✓ | ✓ |
+| 76 | [Механика attention: маски и градиенты](../labs/02_huggingface_models/attention_mechanics/README.md) | `lab-attention-mechanics` | ✓ | ✓ |
+| 77 | [Свой Transformer для предсказания следующего символа](../labs/08_small_transformer/01_causal_lm/README.md) | `dl-tiny-transformer` | ✓ | ✓ |
+| 78 | [Что на самом деле экономит INT8](../labs/08_small_transformer/02_quantization/README.md) | `dl-quantization` | ✓ | ✓ |
+| 79 | [Trainer и Datasets: проверяемый цикл обучения](../labs/02_huggingface_models/trainer_workflow/README.md) | `lab-hf-trainer-workflow` | ✓ | ✓ |
+| 80 | [Самостоятельно: воспроизведите эксперимент с объявлениями](../projects/document_intelligence_lab/part_a1/exercise/README.md) | `document-a1-reproduction` | ✓ | ✓ |
+| 81 | [Независимый проект: TF-IDF, frozen и adapted pretrained encoder](../projects/document_intelligence_lab/external_model_study/README.md) | `document-external-model-study` | ✓ | ✓ |
+
+## Остальной Python и backend, можно параллельно
+
+| № | Задание | ID | ML | NLP |
+|---:|---|---|:---:|:---:|
+| 82 | [Group transaction amounts by user](../modules/01_python_core/02_collections/exercises/group_by_user/README.md) | `python-group-by-user` | ✓ | ✓ |
+| 83 | [Count payment providers](../modules/01_python_core/02_collections/exercises/provider_frequency/README.md) | `python-provider-frequency` | ✓ | ✓ |
+| 84 | [Sort payments with multiple keys](../modules/01_python_core/02_collections/exercises/sort_payments/README.md) | `python-sort-payments` | ✓ | ✓ |
+| 85 | [Filter and project event records](../modules/01_python_core/02_collections/exercises/filter_project_events/README.md) | `python-filter-project-events` | ✓ | ✓ |
+| 86 | [Slice transaction windows](../modules/01_python_core/02_collections/exercises/slice_windows/README.md) | `python-slice-windows` | ✓ | ✓ |
+| 87 | [Unpack settlement records safely](../modules/01_python_core/02_collections/exercises/unpack_settlements/README.md) | `python-unpack-settlements` | ✓ | ✓ |
+| 88 | [Review Java-shaped transaction grouping](../modules/01_python_core/02_collections/code_review/java_shaped_grouping/README.md) | `python-review-java-shaped-grouping` | ✓ | ✓ |
+| 89 | [Build a configurable transaction filter](../modules/01_python_core/03_functions/exercises/configurable_filter/README.md) | `python-configurable-filter` | ✓ | ✓ |
+| 90 | [Combine provider responses](../modules/01_python_core/03_functions/exercises/combine_responses/README.md) | `python-combine-responses` | ✓ | ✓ |
+| 91 | [Debug leaking audit tags](../modules/01_python_core/03_functions/debugging/mutable_defaults/README.md) | `python-debug-mutable-defaults` | ✓ | ✓ |
+| 92 | [Review a stateful report builder](../modules/01_python_core/03_functions/code_review/stateful_report/README.md) | `python-review-stateful-report` | ✓ | ✓ |
+| 93 | [Delegate through a payment-processor protocol](../modules/01_python_core/04_typing/exercises/payment_processor_protocol/README.md) | `python-payment-processor-protocol` | ✓ | ✓ |
+| 94 | [Build a transaction analytics report](../modules/01_python_core/mini_features/transaction_report/README.md) | `python-transaction-report` | ✓ | ✓ |
+| 95 | [Model an immutable payment](../modules/01_python_core/05_data_modeling/exercises/payment_model/README.md) | `python-payment-model` | ✓ | ✓ |
+| 96 | [Export JSON atomically](../modules/01_python_core/06_exceptions_io/exercises/json_export/README.md) | `python-json-export` | ✓ | ✓ |
+| 97 | [Debug an exhausted amount iterator](../modules/01_python_core/07_iterators_generators/debugging/iterator_exhaustion/README.md) | `python-debug-iterator-exhaustion` | ✓ | ✓ |
+| 98 | [Stream NDJSON transactions lazily](../modules/01_python_core/07_iterators_generators/exercises/stream_transactions/README.md) | `python-stream-transactions` | ✓ | ✓ |
+| 99 | [Decorators](../modules/01_python_core/08_decorators/README.md) | `python-decorators` | ✓ | ✓ |
+| 100 | [Retry selected gateway failures](../modules/01_python_core/08_decorators/exercises/retry_gateway/README.md) | `python-retry-gateway` | ✓ | ✓ |
+| 101 | [Test one provider interaction](../modules/01_python_core/09_testing/exercises/mock_provider/README.md) | `python-mock-provider` | ✓ | ✓ |
+| 102 | [asyncio](../modules/01_python_core/10_asyncio/README.md) | `python-asyncio` | ✓ | ✓ |
+| 103 | [Fetch quotes concurrently](../modules/01_python_core/10_asyncio/exercises/fetch_quotes/README.md) | `python-fetch-quotes` | ✓ | ✓ |
+| 104 | [Merge calendar intervals](../modules/01_python_core/exercises/calendar_intervals/README.md) | `python-calendar-intervals` | ✓ | ✓ |
+| 105 | [Build a word index](../modules/01_python_core/exercises/word_index/README.md) | `python-word-index` | ✓ | ✓ |
+| 106 | [Batch a one-shot stream](../modules/01_python_core/exercises/paged_stream/README.md) | `python-paged-stream` | ✓ | ✓ |
+| 107 | [Async lifecycle: кто завершает оставшуюся работу](../modules/01_python_core/exercises/async_lifecycle/README.md) | `python-async-lifecycle` | ✓ | ✓ |
+| 108 | [Bound concurrent station fetches](../modules/01_python_core/exercises/bounded_fetch/README.md) | `python-bounded-fetch` | ✓ | ✓ |
+| 109 | [Доставка src-layout пакета и единый preprocessing](../modules/01_python_core/exercises/package_delivery/README.md) | `python-package-delivery` | ✓ | ✓ |
+
+## Разработка сервисов
+
+| № | Задание | ID | ML | NLP |
+|---:|---|---|:---:|:---:|
+| 110 | [01 — FastAPI application and routers](../modules/02_python_backend/01_fastapi/README.md) | `backend-fastapi` | ✓ | ✓ |
+| 111 | [02 — Pydantic request and response models](../modules/02_python_backend/02_pydantic/README.md) | `backend-pydantic` | ✓ | ✓ |
+| 112 | [Exercise — Transaction contract](../modules/02_python_backend/02_pydantic/exercises/transaction_contract/README.md) | `backend-transaction-contract` | ✓ | ✓ |
+| 113 | [03 — Dependencies and service boundaries](../modules/02_python_backend/03_architecture_dependencies/README.md) | `backend-architecture` | ✓ | ✓ |
+| 114 | [Exercise — Explicit payment router](../modules/02_python_backend/03_architecture_dependencies/exercises/payment_router/README.md) | `backend-payment-router` | ✓ | ✓ |
+| 115 | [04 — Settings, errors, and structured logs](../modules/02_python_backend/04_config_errors_logging/README.md) | `backend-config-errors` | ✓ | ✓ |
+| 116 | [Exercise — Payment error mapping](../modules/02_python_backend/04_config_errors_logging/exercises/error_mapping/README.md) | `backend-error-mapping` | ✓ | ✓ |
+| 117 | [05 — Async endpoints and I/O boundaries](../modules/02_python_backend/05_async_endpoints/README.md) | `backend-async` | ✓ | ✓ |
+| 118 | [Exercise — Concurrent provider fan-out](../modules/02_python_backend/05_async_endpoints/exercises/provider_fanout/README.md) | `backend-provider-fanout` | ✓ | ✓ |
+| 119 | [SQL foundations: latest valid measurements](../modules/02_python_backend/exercises/sql_foundations/README.md) | `backend-sql-foundations` | ✓ | ✓ |
+| 120 | [06 — SQLAlchemy 2.x models and sessions](../modules/02_python_backend/06_sqlalchemy/README.md) | `backend-sqlalchemy` | ✓ | ✓ |
+| 121 | [Exercise — Transaction repository](../modules/02_python_backend/06_sqlalchemy/exercises/transaction_repository/README.md) | `backend-transaction-repository` | ✓ | ✓ |
+| 122 | [07 — PostgreSQL configuration and persistence](../modules/02_python_backend/07_postgresql/README.md) | `backend-postgresql` | ✓ | ✓ |
+| 123 | [Exercise — Daily currency totals](../modules/02_python_backend/07_postgresql/exercises/postgres_query/README.md) | `backend-postgres-query` | ✓ | ✓ |
+| 124 | [08 — API, service, repository, and integration tests](../modules/02_python_backend/08_api_integration_testing/README.md) | `backend-testing` | ✓ | ✓ |
+| 125 | [Code review — Isolate an API test fixture](../modules/02_python_backend/08_api_integration_testing/exercises/api_test_review/README.md) | `backend-api-test-review` | ✓ | ✓ |
+| 126 | [09 — Docker runtime packaging](../modules/02_python_backend/09_docker_delivery/README.md) | `backend-docker` | ✓ | ✓ |
+| 127 | [Search a library catalog](../modules/02_python_backend/exercises/library_search/README.md) | `backend-library-search` | ✓ | ✓ |
+| 128 | [Build a room booking API](../modules/02_python_backend/exercises/room_booking_api/README.md) | `backend-room-booking-api` | ✓ | ✓ |
+| 129 | [Serve a conditional document](../modules/02_python_backend/exercises/conditional_cache/README.md) | `backend-conditional-cache` | ✓ | ✓ |
+| 130 | [Store equipment with SQLAlchemy](../modules/02_python_backend/exercises/equipment_repository/README.md) | `backend-equipment-repository` | ✓ | ✓ |
+| 131 | [Аналитический SQL на событиях и поддержке](../modules/02_python_backend/exercises/analytics_sql/README.md) | `backend-analytics-sql` | ✓ | ✓ |
+| 132 | [Alembic: заполненная база, backfill и возврат схемы](../modules/02_python_backend/exercises/schema_migrations/README.md) | `backend-schema-migrations` | ✓ | ✓ |
+| 133 | [Banking AI Lab](../projects/banking_ai_lab/README.md) | `banking-ai-lab` | ✓ | ✓ |
 | 134 | [Token classification: subwords, BIO и точные сущности](../labs/02_huggingface_models/token_classification/README.md) | `lab-token-classification` | — | ✓ |
 
 ## Прикладные LLM

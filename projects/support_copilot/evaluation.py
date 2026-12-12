@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import unicodedata
 from collections import Counter
 from typing import Any
 
@@ -14,7 +15,7 @@ DRAFTABLE = {"create_account", "edit_account", "switch_account"}
 
 
 def normalized(text: str) -> str:
-    return " ".join(text.casefold().split())
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
 
 
 def validate_cases(cases: list[dict[str, str]]) -> None:

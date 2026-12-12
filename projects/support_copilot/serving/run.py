@@ -38,6 +38,7 @@ class Release:
         self.checkpoint = source / "adapted"
         self.methods = bundle["evaluation"]["methods"]
         rows = {r["row_id"]: r for r in bundle["data"]["records"]}
+        self.study_texts = [row["text"] for row in rows.values()]
         self.probes = {key: rows[key]["text"] for key in bundle["splits"]["test"]}
         self.train = [rows[key] for key in bundle["splits"]["train"]]
 

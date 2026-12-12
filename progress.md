@@ -87,6 +87,29 @@
 - [ ] data-training-stability
 - [ ] ml-external-tabular
 
+## Эксперименты и нейросети
+
+- [ ] python-data-modeling
+- [ ] python-generators
+- [ ] ml-experiment-management
+- [ ] lab-pytorch
+- [ ] dl-optimization
+- [ ] dl-cnn
+- [ ] lab-training-resume
+- [ ] lab-training-diagnostics
+- [ ] lab-training-efficiency
+
+## Тексты, Transformer и адаптация
+
+- [ ] lab-huggingface
+- [ ] lab-epoch-budget
+- [ ] lab-attention-mechanics
+- [ ] dl-tiny-transformer
+- [ ] dl-quantization
+- [ ] lab-hf-trainer-workflow
+- [ ] document-a1-reproduction
+- [ ] document-external-model-study
+
 ## Остальной Python и backend, можно параллельно
 
 - [ ] python-group-by-user
@@ -102,10 +125,8 @@
 - [ ] python-review-stateful-report
 - [ ] python-payment-processor-protocol
 - [ ] python-transaction-report
-- [ ] python-data-modeling
 - [ ] python-payment-model
 - [ ] python-json-export
-- [ ] python-generators
 - [ ] python-debug-iterator-exhaustion
 - [ ] python-stream-transactions
 - [ ] python-decorators
@@ -146,27 +167,6 @@
 - [ ] backend-analytics-sql
 - [ ] backend-schema-migrations
 - [ ] banking-ai-lab
-
-## Эксперименты и нейросети
-
-- [ ] ml-experiment-management
-- [ ] lab-pytorch
-- [ ] dl-optimization
-- [ ] dl-cnn
-- [ ] lab-training-resume
-- [ ] lab-training-diagnostics
-- [ ] lab-training-efficiency
-
-## Тексты, Transformer и адаптация
-
-- [ ] lab-huggingface
-- [ ] lab-epoch-budget
-- [ ] lab-attention-mechanics
-- [ ] dl-tiny-transformer
-- [ ] dl-quantization
-- [ ] lab-hf-trainer-workflow
-- [ ] document-a1-reproduction
-- [ ] document-external-model-study
 - [ ] lab-token-classification
 
 ## Прикладные LLM

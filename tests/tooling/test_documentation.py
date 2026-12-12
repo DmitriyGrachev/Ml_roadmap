@@ -44,7 +44,7 @@ REQUIRED_COMMANDS = (
     "uv run pytest modules/01_python_core",
     "uv run ruff check .",
     "uv run ruff format --check .",
-    "uv run mypy",
+    "uv run --group migrations python -m mypy",
 )
 PLANNED_LESSON_IDS = (
     "python-environment",

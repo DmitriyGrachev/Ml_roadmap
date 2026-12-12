@@ -114,6 +114,7 @@ def test_registered_routes_put_new_explanations_before_dependent_practice() -> N
             ("ml-training-bridge", "ml-knn-mechanics"),
             ("ml-training-bridge", "ml-gradient-derivations"),
             ("ml-model-comparison", "backend-fastapi"),
+            ("document-external-model-study", "backend-fastapi"),
             ("dl-numpy-mlp", "lab-pytorch"),
             ("lab-pytorch", "dl-optimization"),
             ("dl-optimization", "dl-cnn"),

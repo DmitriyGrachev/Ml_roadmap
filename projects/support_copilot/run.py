@@ -145,9 +145,7 @@ def verify() -> None:
     if type(threshold) not in (int, float) or not 0 <= threshold <= 1:
         raise ValueError("Invalid threshold")
     predict = release.build(B)
-    familiar = {normalized(t) for t, _ in release.train} | {
-        normalized(t) for t in release.probes.values()
-    }
+    familiar = {normalized(t) for t in release.study_texts}
     for row in rows:
         text = row["case"]["text"]
         if normalized(text) in familiar:

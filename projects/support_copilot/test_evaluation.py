@@ -47,6 +47,13 @@ def test_recompute_both_error_types_and_latency() -> None:
     assert result["false_draft_rate"] == pytest.approx(1 / 20)
 
 
+def test_full_width_copy_of_a_demo_question_is_not_independent() -> None:
+    rows = sample()
+    rows[0]["case"]["text"] = "\uff23REATE   A NEW  account"
+    with pytest.raises(ValueError, match="repeated or demo"):
+        summary(rows, "test")
+
+
 @pytest.mark.parametrize("problem", ["version", "repeat", "source", "latency", "small", "gold"])
 def test_reject_invalid_run(problem: str) -> None:
     rows = sample()
