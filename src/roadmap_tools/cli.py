@@ -65,6 +65,8 @@ def _main(argv: Sequence[str], repository_root: Path, run_process: ProcessRunner
         return _list_items(catalog)
     if arguments.command == "status":
         return _show_status(root)
+    if arguments.command == "next":
+        return _next_item(root, catalog, arguments.identifier)
     if arguments.command == "inventory":
         counts = Counter(item.kind for item in catalog.items)
         print(f"total: {len(catalog.items)}")
@@ -90,6 +92,8 @@ def _build_parser() -> argparse.ArgumentParser:
     subcommands.add_parser("validate-env", help="check the local learning environment")
     subcommands.add_parser("list", help="list available curriculum items")
     subcommands.add_parser("status", help="show checklist entries from progress.md")
+    next_parser = subcommands.add_parser("next", help="next unfinished item and its reading path")
+    next_parser.add_argument("identifier", nargs="?", default="applied-ai")
     subcommands.add_parser("inventory", help="count current material from the catalog")
     track_parser = subcommands.add_parser("track", help="show an ordered learning route")
     track_parser.add_argument("identifier")
@@ -144,6 +148,46 @@ def _show_status(repository_root: Path) -> int:
         return 0
 
     print("\n".join(entries))
+    return 0
+
+
+def _next_item(root: Path, catalog: Catalog, identifier: str) -> int:
+    try:
+        tracks = load_tracks(root, catalog)
+        if identifier not in tracks:
+            raise TrackError(f"Unknown track {identifier!r}; choose: {', '.join(tracks)}")
+        route = tracks[identifier].required
+        lines = (root / "progress.md").read_text(encoding="utf-8").splitlines()
+    except (TrackError, OSError) as exc:
+        print(f"Unable to read route or progress: {exc}")
+        return 2
+    states: dict[str, str] = {}
+    for line in lines:
+        entry = _PROGRESS_ENTRY.match(line)
+        if entry:
+            key = entry[2]
+            if key in states:
+                print(f"Duplicate checklist entry: {key}")
+                return 2
+            states[key] = entry[1]
+    done = sum(states.get(key) == "x" for key in route)
+    print(f"{identifier} | {done}/{len(route)} marked complete in progress.md")
+    for key in route:
+        if states.get(key) == "x":
+            continue
+        item = catalog.get(key)
+        print(f"[{states.get(key, ' ')}] {key} — {item.title}")
+        print(item.readme.relative_to(root).as_posix())
+        if key not in states:
+            print(f"Missing checklist entry. Add '- [ ] {key}' to progress.md.")
+        if item.kind != "lesson":
+            groups = list(item.requires_groups)
+            if item.requires_training and "training" not in groups:
+                groups.append("training")
+            flags = "".join(f" --group {group}" for group in groups)
+            print(f"uv run{flags} python scripts/learn.py check {key}")
+        return 0
+    print(f"HUMAN REVIEW REQUIRED: {tracks[identifier].review.relative_to(root)}")
     return 0
 
 

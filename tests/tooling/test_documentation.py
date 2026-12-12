@@ -25,6 +25,9 @@ SQLALCHEMY_README = (
 PROGRESS_PATH = REPOSITORY_ROOT / "progress.md"
 SHARED_DOCUMENTS = (
     ROOT_README,
+    REPOSITORY_ROOT / "docs" / "route-index.md",
+    REPOSITORY_ROOT / "docs" / "learning-map.md",
+    REPOSITORY_ROOT / "projects" / "support_copilot" / "README.md",
     ROADMAP_GUIDE,
     SETUP_GUIDE,
     REPOSITORY_ROOT / "docs" / "learning-rules.md",
@@ -141,6 +144,7 @@ FENCED_CODE_BLOCK = re.compile(r"^```[^\n]*\n(.*?)^```[ \t]*$", re.MULTILINE | r
 CHECKLIST_ENTRY = re.compile(r"^- \[[ ~x]\] ([a-z0-9-]+)$", re.MULTILINE)
 IMPLEMENTED_MODULE_RANGE = "Modules 01\N{EN DASH}08"
 REPOSITORY_STRUCTURE_PATHS = (
+    "modules/00_math/",
     "modules/01_python_core/",
     "modules/02_python_backend/",
     "modules/03_data_foundations/",
@@ -150,6 +154,7 @@ REPOSITORY_STRUCTURE_PATHS = (
     "modules/07_agents/",
     "modules/08_production_ai/",
     "labs/",
+    "projects/support_copilot/",
     "projects/banking_ai_lab/",
     "projects/document_intelligence_lab/",
     "datasets/",
@@ -250,13 +255,17 @@ def test_progress_is_an_ordered_editable_module_01_to_08_checklist() -> None:
     """Learners can update the implemented lesson sequence as they progress."""
     entries = CHECKLIST_ENTRY.findall(PROGRESS_PATH.read_text(encoding="utf-8"))
 
-    assert entries == [
+    legacy = [
         *PLANNED_LESSON_IDS,
         *READINESS_IDS,
         *APPLIED_TOOLS_IDS,
         "document-release-eval",
         "document-cloud-rollback",
     ]
+    assert set(legacy) <= set(entries)
+    assert len(entries) == len(set(entries))
+    assert set(entries) == {item.identifier for item in Catalog.load(REPOSITORY_ROOT).items}
+    assert entries[:3] == ["python-environment", "python-control-flow", "support-first-model"]
 
 
 def test_progress_includes_every_loaded_catalog_lesson() -> None:

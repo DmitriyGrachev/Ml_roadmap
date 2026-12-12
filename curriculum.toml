@@ -1414,3 +1414,101 @@ title = "Деплой и проверка отката в AWS ECS"
 kind = "project"
 readme = "projects/document_intelligence_lab/cloud_rollback/README.md"
 tests = ["projects/document_intelligence_lab/cloud_rollback/test_submission.py"]
+
+[[items]]
+id = "support-first-model"
+title = "Первая модель для службы поддержки"
+kind = "exercise"
+readme = "projects/support_copilot/first_model/README.md"
+tests = ["projects/support_copilot/first_model/test_demo.py", "projects/support_copilot/first_model/test_starter.py"]
+
+[[items]]
+id = "math-vectors"
+title = "Векторы, проекции и SVD"
+kind = "exercise"
+readme = "modules/00_math/01_vectors/README.md"
+tests = ["modules/00_math/01_vectors/test_demo.py", "modules/00_math/01_vectors/test_starter.py"]
+
+[[items]]
+id = "math-probability"
+title = "Вероятность, правдоподобие и энтропия"
+kind = "exercise"
+readme = "modules/00_math/02_probability/README.md"
+tests = ["modules/00_math/02_probability/test_demo.py", "modules/00_math/02_probability/test_starter.py"]
+
+[[items]]
+id = "math-gradients"
+title = "Производная, цепное правило и градиент"
+kind = "exercise"
+readme = "modules/00_math/03_gradients/README.md"
+tests = ["modules/00_math/03_gradients/test_demo.py", "modules/00_math/03_gradients/test_starter.py"]
+
+[[items]]
+id = "dl-numpy-mlp"
+title = "Двухслойная сеть на NumPy"
+kind = "exercise"
+readme = "labs/07_neural_networks/numpy_mlp/README.md"
+tests = ["labs/07_neural_networks/numpy_mlp/test_starter.py", "labs/07_neural_networks/numpy_mlp/test_demo.py"]
+
+[[items]]
+id = "dl-optimization"
+title = "Оптимизаторы и регуляризация в PyTorch"
+kind = "exercise"
+readme = "labs/07_neural_networks/optimization/README.md"
+tests = ["labs/07_neural_networks/optimization/test_starter.py", "labs/07_neural_networks/optimization/test_demo.py"]
+requires_training = true
+
+[[items]]
+id = "dl-cnn"
+title = "Распознавание цифр с помощью CNN"
+kind = "exercise"
+readme = "labs/07_neural_networks/cnn/README.md"
+tests = ["labs/07_neural_networks/cnn/test_starter.py", "labs/07_neural_networks/cnn/test_demo.py"]
+requires_training = true
+
+[[items]]
+id = "lab-epoch-budget"
+title = "Бюджет дообучения и охват данных"
+kind = "exercise"
+readme = "labs/02_huggingface_models/epoch_budget/README.md"
+tests = ["labs/02_huggingface_models/epoch_budget/test_demo.py", "labs/02_huggingface_models/epoch_budget/test_starter.py", "labs/02_huggingface_models/epoch_budget/test_evidence.py"]
+requires_training = true
+
+[[items]]
+id = "dl-tiny-transformer"
+title = "Свой Transformer для предсказания следующего символа"
+kind = "exercise"
+readme = "labs/08_small_transformer/01_causal_lm/README.md"
+tests = ["labs/08_small_transformer/01_causal_lm/test_demo.py", "labs/08_small_transformer/01_causal_lm/test_starter.py"]
+requires_training = true
+
+[[items]]
+id = "dl-quantization"
+title = "Что на самом деле экономит INT8"
+kind = "exercise"
+readme = "labs/08_small_transformer/02_quantization/README.md"
+tests = ["labs/08_small_transformer/02_quantization/test_demo.py", "labs/08_small_transformer/02_quantization/test_starter.py"]
+requires_training = true
+
+[[items]]
+id = "rag-balanced-eval"
+title = "Когда полезнее отказать пользователю"
+kind = "exercise"
+readme = "labs/03_real_rag/end_to_end/balanced/README.md"
+tests = ["labs/03_real_rag/end_to_end/balanced/test_balanced.py", "labs/03_real_rag/end_to_end/balanced/test_evidence.py"]
+
+[[items]]
+id = "support-model-serving"
+title = "Свой MiniLM в API поддержки и откат версии"
+kind = "exercise"
+readme = "projects/support_copilot/serving/README.md"
+tests = ["projects/support_copilot/serving/test_demo.py", "projects/support_copilot/serving/test_starter.py", "projects/support_copilot/serving/test_submission.py"]
+requires_training = true
+
+[[items]]
+id = "support-copilot"
+title = "Support Copilot для оператора SaaS"
+kind = "project"
+readme = "projects/support_copilot/README.md"
+tests = ["projects/support_copilot/test_policy.py", "projects/support_copilot/test_evaluation.py", "projects/support_copilot/test_submission.py"]
+requires_training = true

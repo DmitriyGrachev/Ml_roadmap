@@ -1,43 +1,115 @@
 # AI Engineer Roadmap
 
-An active-learning roadmap for an experienced Java and Spring backend engineer moving into Applied AI and AI Engineering. It combines concise lessons, starter exercises with automated feedback, realistic mini-features, and a progressive Banking AI Lab portfolio project.
+[Начать первое занятие](projects/support_copilot/first_model/README.md) · [Все задания по порядку](docs/route-index.md) · [Мой прогресс](progress.md)
 
-## Current scope
+**Что ответить клиенту, который хочет сменить аккаунт?** А если он просит удалить профиль или вернуть деньги? В первый день ты обучишь простой классификатор заявок и найдёшь его ошибки. К выпуску соберёшь [Support Copilot](projects/support_copilot/README.md) — помощника оператора. Он определяет тему, ищет актуальную инструкцию и готовит черновик с источником либо передаёт вопрос человеку.
 
-The foundation, learning workflow, all eight modules, and the progressive Banking AI Lab are ready.
-Modules 01–08 are implemented. Актуальный состав: `uv run python scripts/learn.py inventory`.
-Начинайте с [единой учебной карты](docs/learning-map.md): prerequisites, обязательная практика,
-два внешних проекта и критерии защиты. [Сравнение с вакансиями](docs/job-market-comparison-2026-10-29.md)
-объясняет приоритеты ML Engineer и Applied AI. Материалы real RAG, fine-tuning, serving и lifecycle
-уже существуют. Новое углубление: [практика основных инструментов и Applied NLP](docs/applied-tools-practice.md);
-фактические проверки и ограничения — [журнал PA1](docs/applied-tools-verification.md).
-В конце Applied AI сравни две версии сервиса на своих вопросах, измерь качество и разбери
-один ответ по трассировке. Затем при желании разверни сервис в AWS и проверь восстановление
-первой версии. [Проверка релиза](projects/document_intelligence_lab/release_eval/README.md) ·
-[Практика AWS](projects/document_intelligence_lab/cloud_rollback/README.md).
-All eight modules include neutral-theme Medium practice. Implemented courseware includes examples
-and deliberately unsolved student tasks; it does not mean those tasks are already completed.
+Курс рассчитан на разработчика с опытом Java/Spring и нулевой подготовкой в ML. Рекомендуемый маршрут — **`applied-ai`**. Первое занятие занимает примерно 60–90 минут. Достаточно CPU. Ключи API, платные сервисы, GPU и заранее скачанные модели для старта не нужны.
 
-New: [RAG and evaluation](modules/06_rag/README.md),
-[Agents, workflows and MCP](modules/07_agents/README.md), and
-[Production AI / LLMOps](modules/08_production_ai/README.md).
-For practice outside banking, use the [neutral practice map](docs/neutral-practice.md).
-It includes 24 additional exercises, three per module, with separate starters and automated tests.
-Existing tasks and their contracts are unchanged.
+## День 1. Первый прогноз
 
-Start with the first lesson: [Environment and workflow](modules/01_python_core/00_environment/README.md).
+Открой PowerShell в корне репозитория. При первой установке `uv` скачает зависимости. В PyCharm выбери интерпретатор `.venv\Scripts\python.exe` и корень проекта как рабочую папку. Если `uv` ещё нет, начни с [настройки Windows](docs/setup.md).
 
-Continue with [Object Model](modules/01_python_core/01_object_model/README.md), then
-[Collections](modules/01_python_core/02_collections/README.md), before the first coding
-exercise: [Detect duplicate transactions](modules/01_python_core/02_collections/exercises/detect_duplicates/README.md).
+```powershell
+uv sync --locked
+uv run python scripts/learn.py validate-env
+uv run python scripts/learn.py next applied-ai
+```
 
-For a neutral Beginner alternative after learning collections, start with
-[Build a word index](modules/01_python_core/exercises/word_index/README.md).
+[Открой инструкцию на всё занятие](projects/support_copilot/first_model/README.md). В ней три пункта из чеклиста.
+
+| Шаг | Что сделать | Когда двигаться дальше |
+|---|---|---|
+| 1. [Окружение](modules/01_python_core/00_environment/README.md) | `python-environment`. Запусти пример и найди используемый интерпретатор | Можешь повторить запуск в терминале |
+| 2. [Цикл и условие](modules/01_python_core/00_environment/practice/README.md) | `python-control-flow`. Реализуй подсчёт строк нужной длины | Проходит строгая проверка и понятны пограничные случаи |
+| 3. [Модель поддержки](projects/support_copilot/first_model/README.md) | `support-first-model`. Сравни простое правило с TF-IDF и логистической регрессией. Напиши `mistake_count` | Проверка прошла, ты разобрал ошибку и попробовал пять своих запросов |
+
+Для быстрого просмотра модели после установки выполни одну команду.
+
+```powershell
+uv run python -m projects.support_copilot.first_model.demo --text "I need a refund"
+```
+
+У модели четыре категории про аккаунты. Может ли она честно сказать «такой темы нет»? Запиши, что получилось. Позже это наблюдение пригодится, когда будешь решать, в каких случаях звать оператора.
+
+## Как продолжить завтра
+
+Отметь свои результаты в [progress.md](progress.md). `[ ]` означает «предстоит», `[~]` — «в работе», `[x]` — «готово». Статус общий для всех маршрутов. Команда `next` читает твои отметки и показывает ближайший незавершённый ID и путь к материалу. Она ничего не записывает. После первых трёх отметок следующий шаг — [объектная модель Python](modules/01_python_core/01_object_model/README.md).
+
+```powershell
+uv run python scripts/learn.py next applied-ai
+uv run python scripts/learn.py status
+```
+
+Если `next` снова показывает уже прочитанное, проверь отметку в чеклисте. Нужный файл также легко открыть по ID в [навигаторе](docs/route-index.md). Нумерация папок показывает темы, порядок обучения задаёт маршрут.
+
+| Маршрут | Результат |
+|---|---|
+| `applied-ai` · основной | Классификация, поиск и генерация, управляемые вызовы инструментов, оценка релиза и защита Support Copilot |
+| `applied-nlp` | Тексты, извлечение сущностей, поиск и адаптация моделей. Тот же выпускной продукт с акцентом на качество ответов |
+| `ml-engineer` | Эксперименты на внешних данных, PyTorch, дообучение MiniLM и запуск своей модели через HTTP с проверкой отката |
+
+В [учебной карте](docs/learning-map.md) есть контрольные результаты каждого этапа. NumPy начинается на шаге 11. Остальной Python и backend можно проходить параллельно с данными и ML. Для двух прикладных треков отдельный зачёт vLLM стоит **после** выпускного проекта. Linux или WSL понадобятся к этому этапу.
+
+## Как проверить решение
+
+Пиши код в указанном файле задания. В шаблонах оставлены `NotImplementedError`. Команда `test` допускает незаполненные части как `xfail`. Команда `check` требует завершения обязательных проверок. Используй ID конкретного упражнения, поскольку проверка целого урока может охватывать сразу несколько задач.
+
+```powershell
+uv run python scripts/learn.py check python-control-flow
+uv run python scripts/learn.py test support-first-model
+uv run python scripts/learn.py check support-first-model
+uv run python -m projects.support_copilot.first_model.demo --student
+```
+
+Если задание ещё не решено, строгая проверка ожидаемо завершится с ошибкой. Для исследования дополнительно нужны собственный эксперимент и [защита решений](docs/readiness-assessment.md). Правила и примеры собраны в [руководстве по проверкам](docs/testing-exercises.md).
+
+## Справочник команд
+
+Полный каталог содержит 206 материалов. `track` показывает пункты выбранной специализации, `list` перечисляет весь каталог в порядке регистрации.
+
+```powershell
+uv run python scripts/learn.py inventory
+uv run python scripts/learn.py list
+uv run python scripts/learn.py track applied-ai
+uv run python scripts/learn.py track applied-nlp
+uv run python scripts/learn.py track ml-engineer
+```
+
+После первого дня пригодятся [коллекции](modules/01_python_core/02_collections/README.md), [поиск дубликатов](modules/01_python_core/02_collections/exercises/detect_duplicates/README.md) и [индекс слов](modules/01_python_core/exercises/word_index/README.md).
+
+```powershell
+uv run python scripts/learn.py test python-collections
+uv run python scripts/learn.py check python-detect-duplicates
+uv run python scripts/learn.py check python-word-index
+```
+
+Полная проверка репозитория нужна при изменении материалов. Для ежедневной учёбы достаточно команд конкретного задания.
+
+```powershell
+uv run pytest
+uv run pytest modules/01_python_core
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+```
+
+## Справочные материалы
+
+- [Как учиться](docs/learning-rules.md) · [Java → Python](docs/java-to-python-cheatsheet.md) · [Практика вне банковской темы](docs/neutral-practice.md)
+- [Связи между темами и проектами](docs/roadmap.md) · [Работа с библиотеками](docs/applied-tools-practice.md) · [CPU, GPU и группы зависимостей](docs/compute-guide.md)
+- [Первая модель](projects/support_copilot/first_model/README.md) → [внешнее сравнение моделей](projects/document_intelligence_lab/external_model_study/README.md) → [свой MiniLM в API](projects/support_copilot/serving/README.md) → [защита Support Copilot](projects/support_copilot/README.md)
+- [Проверка релиза](projects/document_intelligence_lab/release_eval/README.md) · [Облачная практика по выбору](projects/document_intelligence_lab/cloud_rollback/README.md)
+
+Для внешних исследований проверь лицензию, сохрани версии и контрольные суммы данных и весов. Не добавляй в Git клиентские обращения, пароли и ключи.
 
 ## Repository structure
 
+Modules 01–08 are implemented. The mathematics exercises are integrated into the data and ML lessons.
+
 ```text
 ai-engineer-roadmap/
+├── modules/00_math/
 ├── modules/01_python_core/
 ├── modules/02_python_backend/
 ├── modules/03_data_foundations/
@@ -47,6 +119,7 @@ ai-engineer-roadmap/
 ├── modules/07_agents/
 ├── modules/08_production_ai/
 ├── labs/
+├── projects/support_copilot/
 ├── projects/banking_ai_lab/
 ├── projects/document_intelligence_lab/
 ├── datasets/
@@ -55,152 +128,4 @@ ai-engineer-roadmap/
 └── tests/integration/
 ```
 
-## Windows-first start
-
-Open PowerShell at the repository root (for example, `C:\path\to\AIML\_road`), then synchronize the single project environment:
-
-```powershell
-uv sync --locked
-```
-
-In PyCharm, open this repository, select `.venv\Scripts\python.exe` as the project interpreter, and set the repository root as the working directory for run configurations. Validate the environment before starting a lesson:
-
-```powershell
-uv run python scripts/learn.py validate-env
-```
-
-See [Windows and PyCharm setup](docs/setup.md) for the complete workflow.
-
-## Learning workflow
-
-Run these commands from the repository root. They are the supported workflow for the implemented
-Modules 01–08 and Banking AI Lab.
-
-```powershell
-uv sync --locked
-uv run python scripts/learn.py validate-env
-uv run python scripts/learn.py list
-uv run python scripts/learn.py status
-uv run python scripts/learn.py inventory
-uv run python scripts/learn.py track ml-engineer
-uv run python scripts/learn.py check-track ml-engineer
-uv run python scripts/learn.py test python-collections
-uv run pytest
-uv run pytest modules/01_python_core
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy
-```
-
-`uv run pytest` is the repository health check. An untouched student boundary is reported as
-expected-incomplete rather than as a completed exercise. Scoped tests live beside each lesson; use
-the exact command named in that lesson's exercise README.
-
-Progress is intentionally manual: edit the checklist in [progress.md](progress.md), then inspect it with `uv run python scripts/learn.py status`.
-
-## Первая модельная волна
-
-Существующие 56 уроков и 88 упражнений сохранены. Новое: короткий
-[мост NumPy → обучение](modules/04_machine_learning/07_training_bridge/README.md),
-[PyTorch lifecycle](labs/01_pytorch_foundations/README.md) и
-[Hugging Face](labs/02_huggingface_models/README.md).
-Читайте [связный маршрут](docs/roadmap.md), [аудит](docs/skills-matrix.md),
-[ресурсы и PyCharm](docs/compute-guide.md), [реальные результаты проверок](docs/wave1-verification.md).
-
-`test` проверяет инфраструктуру и допускает незавершённые `xfail`.
-`check` — строгий зачёт только выбранного материала: обязательные skips/xfails,
-ошибки, пустая collection и отсутствующие обязательные результаты не дают зачёт.
-Он не решает задания и не меняет ваш progress.
-
-```powershell
-uv run python scripts/learn.py check python-word-index
-uv run python scripts/learn.py check ml-training-bridge
-uv sync --locked --group training
-uv run --group training python -m labs.01_pytorch_foundations.example
-uv run --group training python scripts/learn.py check lab-pytorch
-uv run --group training python -m labs.02_huggingface_models.example
-uv run --group training python scripts/learn.py check lab-huggingface
-```
-
-Нетронутые student TODO и отсутствующие ученические отчёты означают ненулевой
-`check` — это ожидаемо, а не поломка установки. Offline smoke не доказывает качество
-настоящей модели. Model/data downloads — только ваша отдельная явная команда.
-[Продолжения R03–R11](docs/superpowers/plans/2026-10-11-remaining-roadmap.md)
-теперь включают локальные демонстрации, тесты и самостоятельные вариации.
-Это не завершённые учеником labs. Настоящие локальные MLflow registry, Qdrant и
-PEFT теперь имеют отдельные авторские runtime-опыты без скачивания моделей:
-[команды, результаты и ограничения](docs/local-runtime-continuation.md).
-Pretrained quality и cloud требуют отдельных опытов; результаты hosted CI указаны
-в актуальном журнале. Реальный vLLM запуск остаётся отложенным до подготовки Linux/WSL. [Предыдущие offline проверки](docs/remaining-roadmap-verification.md).
-
-## Вторая волна: практика и самостоятельные контроли
-
-Историческая вторая волна добавила 14 exercise ID; её отчёты относятся к состоянию
-на дату проверки. Текущий каталог и маршрут доступны через `inventory` и `track`.
-[Карта второй волны](docs/wave2-coverage.md) даёт ссылки и
-prerequisites для каждого нового задания; [порядок прохождения](docs/roadmap.md)
-связывает статистику, kNN/tabular, продолжения PyTorch/HF и четыре открытых контроля.
-Ranking и forecasting — короткие боковые ветки; глубокие специализации PLANNED.
-Материалы READY; [проверенные команды и ограничения](docs/wave2-verification.md)
-относятся к инфраструктуре. Реализации ученика остаются TODO, его эксперименты
-NOT_RUN, содержательная защита REQUIRES_REVIEW. Новые упражнения выбираются через `list`, `track` и README; старые отметки progress
-сохранены, новые обязательные блоки добавлены незаполненными.
-
-```powershell
-.venv/Scripts/python.exe scripts/learn.py list
-.venv/Scripts/python.exe scripts/learn.py test data-paired-model-comparison
-.venv/Scripts/python.exe scripts/learn.py check data-paired-model-comparison
-```
-
-Последний `check` станет успешным только после вашей реализации. Три продолжения
-labs требуют [отдельного training interpreter](docs/compute-guide.md).
-
-## Прикладная модельная практика PA1
-
-Добавлены 11 самостоятельных блоков: NumPy/Pandas/sklearn, PyTorch accumulation,
-HF Trainer/Datasets и NER, TRL SFT/LoRA, CrossEncoder и embedding adaptation,
-MLflow/Optuna, а также формальная сдача реальных vLLM measurements.
-Каждый блок включает объяснение, отдельный авторский пример и незаполненные learner TODO.
-[Карта практики](docs/applied-tools-practice.md) объясняет prerequisites, окружения,
-методы адаптации, критерии переноса и рекомендуемую специализацию Applied ML/NLP.
-
-```powershell
-uv run --no-sync python scripts/learn.py track applied-nlp
-uv run --no-sync python scripts/learn.py test data-vectorized-features
-```
-
-Новые группы ставятся явно: `trainer`, `sft`, `ranking`, `experiments`.
-Основной lock остаётся CPU; отдельный `quantization` не превращает его в CUDA.
-Небольшие локальные API-тесты проверяют механику библиотек. Претензия на качество
-pretrained модели требует собственного heldout опыта, артефактов и защиты.
-
-## Roadmap and project thread
-
-The learning sequence moves from native Python, through FastAPI, data foundations and ML, to
-LLM applications, retrieval, bounded agent workflows, and production operations. The Banking AI Lab
-evolves through the foundational modules from CSV validation and transaction reports into data
-analysis, an API, PostgreSQL persistence, integration tests, and exploratory notebooks. Advanced
-modules use separate focused exercises; they do not silently add a completed AI feature to the lab.
-
-- [Roadmap](docs/roadmap.md)
-- [Learning rules](docs/learning-rules.md)
-- [Exercise testing model](docs/testing-exercises.md)
-- [Neutral practice in all eight modules](docs/neutral-practice.md)
-- [Java-to-Python cheat sheet](docs/java-to-python-cheatsheet.md)
-- [Module 04 — Machine Learning](modules/04_machine_learning/README.md)
-- [Module 05 — LLM Engineering](modules/05_llm_engineering/README.md)
-- [Module 06 — Retrieval-Augmented Generation](modules/06_rag/README.md)
-- [Module 07 — Agents](modules/07_agents/README.md)
-- [Module 08 — Production AI](modules/08_production_ai/README.md)
-
-## Principles
-
-Learn by changing starter code, keeping test expectations intact, and recording your own progress.
-Основные тесты используют локальные учебные данные и doubles; внешние ML-проекты
-требуют явного скачивания публичного датасета, проверки лицензии и сохранения hash.
-Клиентские данные и секреты не добавляются в Git. Реальные model/RAG/TCP эксперименты
-запускаются отдельно и фиксируются честно; один offline PASS не доказывает качество
-модели или эксплуатацию в облаке. [Режимы проверки](docs/testing-exercises.md) отделяют
-учебные задачи от maintainer-политики незаполненных шаблонов.
-
-See [LICENSE](LICENSE) for the MIT license.
+[Лицензия MIT](LICENSE)

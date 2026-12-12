@@ -90,6 +90,18 @@ EXPECTED_MULTI_BOUNDARIES = {
 }
 
 EXPECTED_EXERCISE_BOUNDARIES = {
+    "support-model-serving": {"load_predictor", "predict_intent"},
+    "rag-balanced-eval": {"cost_by_threshold"},
+    "dl-quantization": {"quantize_rows", "compare_outputs"},
+    "dl-tiny-transformer": {"window_attention", "next_token_loss"},
+    "lab-epoch-budget": {"plan_steps", "count_exposure", "select_checkpoint"},
+    "dl-cnn": {"build_classifier", "confusion_counts"},
+    "dl-optimization": {"fit_best"},
+    "dl-numpy-mlp": {"weighted_gradients"},
+    "math-gradients": {"loss_gradient", "central_gradient"},
+    "math-probability": {"fit_counts", "information_loss"},
+    "math-vectors": {"project_rows", "compress_rank_one"},
+    "support-first-model": {"mistake_count"},
     "data-vectorized-features": {"masked_standardize", "topk_cosine"},
     "data-point-in-time-features": {"build_point_in_time_features"},
     "ml-sklearn-selection": {"select_pipeline", "permutation_report"},
@@ -262,6 +274,7 @@ EXPECTED_BANKING_BOUNDARIES = {
 
 
 EXPECTED_NESTED_AND_PROJECT_BOUNDARIES = {
+    "projects/support_copilot/starter.py": {"assist"},
     "labs/04_llm_finetuning/sft_workflow/learner_run.py": {"run_project"},
     (
         "modules/01_python_core/exercises/package_delivery/student_project/"

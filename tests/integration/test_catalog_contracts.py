@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from roadmap_tools.catalog import Catalog
+from roadmap_tools.tracks import load_tracks
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
@@ -1300,13 +1301,104 @@ DELIVERY_CATALOG = (
 DELIVERY_IDS = tuple(entry.identifier for entry in DELIVERY_CATALOG)
 EXPECTED_CATALOG += DELIVERY_CATALOG
 
-LESSON_IDS = tuple(entry.identifier for entry in EXPECTED_CATALOG if entry.kind == "lesson")
-PROGRESS_IDS = (
-    tuple(entry.identifier for entry in EXPECTED_CATALOG if entry.kind in {"lesson", "lab"})
-    + READINESS_IDS
-    + EXTENDED_IDS
-    + DELIVERY_IDS
+FINAL_CATALOG = (
+    item(
+        "support-first-model",
+        "exercise",
+        "projects/support_copilot/first_model/README.md",
+        "projects/support_copilot/first_model/test_demo.py",
+        "projects/support_copilot/first_model/test_starter.py",
+    ),
+    item(
+        "math-vectors",
+        "exercise",
+        "modules/00_math/01_vectors/README.md",
+        "modules/00_math/01_vectors/test_demo.py",
+        "modules/00_math/01_vectors/test_starter.py",
+    ),
+    item(
+        "math-probability",
+        "exercise",
+        "modules/00_math/02_probability/README.md",
+        "modules/00_math/02_probability/test_demo.py",
+        "modules/00_math/02_probability/test_starter.py",
+    ),
+    item(
+        "math-gradients",
+        "exercise",
+        "modules/00_math/03_gradients/README.md",
+        "modules/00_math/03_gradients/test_demo.py",
+        "modules/00_math/03_gradients/test_starter.py",
+    ),
+    item(
+        "dl-numpy-mlp",
+        "exercise",
+        "labs/07_neural_networks/numpy_mlp/README.md",
+        "labs/07_neural_networks/numpy_mlp/test_starter.py",
+        "labs/07_neural_networks/numpy_mlp/test_demo.py",
+    ),
+    item(
+        "dl-optimization",
+        "exercise",
+        "labs/07_neural_networks/optimization/README.md",
+        "labs/07_neural_networks/optimization/test_starter.py",
+        "labs/07_neural_networks/optimization/test_demo.py",
+    ),
+    item(
+        "dl-cnn",
+        "exercise",
+        "labs/07_neural_networks/cnn/README.md",
+        "labs/07_neural_networks/cnn/test_starter.py",
+        "labs/07_neural_networks/cnn/test_demo.py",
+    ),
+    item(
+        "lab-epoch-budget",
+        "exercise",
+        "labs/02_huggingface_models/epoch_budget/README.md",
+        "labs/02_huggingface_models/epoch_budget/test_demo.py",
+        "labs/02_huggingface_models/epoch_budget/test_starter.py",
+        "labs/02_huggingface_models/epoch_budget/test_evidence.py",
+    ),
+    item(
+        "dl-tiny-transformer",
+        "exercise",
+        "labs/08_small_transformer/01_causal_lm/README.md",
+        "labs/08_small_transformer/01_causal_lm/test_demo.py",
+        "labs/08_small_transformer/01_causal_lm/test_starter.py",
+    ),
+    item(
+        "dl-quantization",
+        "exercise",
+        "labs/08_small_transformer/02_quantization/README.md",
+        "labs/08_small_transformer/02_quantization/test_demo.py",
+        "labs/08_small_transformer/02_quantization/test_starter.py",
+    ),
+    item(
+        "rag-balanced-eval",
+        "exercise",
+        "labs/03_real_rag/end_to_end/balanced/README.md",
+        "labs/03_real_rag/end_to_end/balanced/test_balanced.py",
+        "labs/03_real_rag/end_to_end/balanced/test_evidence.py",
+    ),
+    item(
+        "support-model-serving",
+        "exercise",
+        "projects/support_copilot/serving/README.md",
+        "projects/support_copilot/serving/test_demo.py",
+        "projects/support_copilot/serving/test_starter.py",
+        "projects/support_copilot/serving/test_submission.py",
+    ),
+    item(
+        "support-copilot",
+        "project",
+        "projects/support_copilot/README.md",
+        "projects/support_copilot/test_policy.py",
+        "projects/support_copilot/test_evaluation.py",
+        "projects/support_copilot/test_submission.py",
+    ),
 )
+EXPECTED_CATALOG += FINAL_CATALOG
+LESSON_IDS = tuple(entry.identifier for entry in EXPECTED_CATALOG if entry.kind == "lesson")
 FIRST_SPRINT_IDS = (
     "python-detect-duplicates",
     "python-group-by-user",
@@ -1357,7 +1449,7 @@ def test_catalog_is_the_complete_ordered_roadmap() -> None:
     assert tuple(item.kind for item in catalog.items) == tuple(
         entry.kind for entry in EXPECTED_CATALOG
     )
-    assert len(catalog.items) == 193
+    assert len(catalog.items) == 206
     assert len(LESSON_IDS) == 57
     assert len(FIRST_SPRINT_IDS) == 15
     assert len(LATER_PYTHON_PRACTICE_IDS) == 6
@@ -1369,6 +1461,7 @@ def test_catalog_is_the_complete_ordered_roadmap() -> None:
         "document-external-model-study",
         "document-release-eval",
         "document-cloud-rollback",
+        "support-copilot",
     )
 
 
@@ -1413,6 +1506,7 @@ def test_new_practices_do_not_expand_legacy_check_directories() -> None:
         *READINESS_IDS,
         *EXTENDED_IDS,
         *DELIVERY_IDS,
+        *(entry.identifier for entry in FINAL_CATALOG),
     }
     for new_id in new_ids:
         new_tests = catalog.get(new_id).tests
@@ -1448,7 +1542,10 @@ def test_progress_and_status_cover_every_lesson_in_roadmap_order() -> None:
         for line in (REPOSITORY_ROOT / "progress.md").read_text(encoding="utf-8").splitlines()
         if line.startswith(("- [ ] ", "- [~] ", "- [x] "))
     )
-    assert progress_entries == PROGRESS_IDS
+    study_order = load_tracks(REPOSITORY_ROOT)["applied-ai"].required
+    expected = (*study_order, *(i for i in expected_identifiers() if i not in study_order))
+    assert progress_entries == expected
+    assert len(set(progress_entries)) == len(EXPECTED_CATALOG)
 
     result = subprocess.run(
         [sys.executable, "scripts/learn.py", "status"],
@@ -1459,4 +1556,4 @@ def test_progress_and_status_cover_every_lesson_in_roadmap_order() -> None:
     )
 
     assert result.returncode == 0, result.stderr
-    assert tuple(line[4:] for line in result.stdout.splitlines()) == PROGRESS_IDS
+    assert tuple(line[4:] for line in result.stdout.splitlines()) == progress_entries

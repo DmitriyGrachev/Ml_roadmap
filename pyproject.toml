@@ -123,6 +123,8 @@ mypy_path = [
 ]
 packages = [
     "roadmap_tools",
+    "modules.00_math",
+    "projects.support_copilot",
     "modules.01_python_core",
     "modules.02_python_backend",
     "modules.03_data_foundations",

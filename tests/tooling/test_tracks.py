@@ -105,6 +105,23 @@ def test_registered_routes_put_new_explanations_before_dependent_practice() -> N
     tracks = load_tracks(root)
     for track in tracks.values():
         for before, after in (
+            ("python-control-flow", "support-first-model"),
+            ("support-first-model", "data-numpy"),
+            ("data-numpy", "math-vectors"),
+            ("math-vectors", "ml-linear-geometry"),
+            ("math-probability", "data-statistics"),
+            ("math-gradients", "ml-training-bridge"),
+            ("ml-training-bridge", "ml-knn-mechanics"),
+            ("ml-training-bridge", "ml-gradient-derivations"),
+            ("ml-model-comparison", "backend-fastapi"),
+            ("dl-numpy-mlp", "lab-pytorch"),
+            ("lab-pytorch", "dl-optimization"),
+            ("dl-optimization", "dl-cnn"),
+            ("lab-attention-mechanics", "dl-tiny-transformer"),
+            ("dl-tiny-transformer", "dl-quantization"),
+            ("lab-huggingface", "lab-epoch-budget"),
+            ("lab-epoch-budget", "document-external-model-study"),
+            ("production-service-lifecycle", "support-model-serving"),
             ("python-async-lifecycle", "python-bounded-fetch"),
             ("ml-gradient-derivations", "lab-pytorch"),
             ("data-training-stability", "ml-external-tabular"),
@@ -138,6 +155,9 @@ def test_applied_tool_routes_keep_prerequisites_and_specialization_scope() -> No
             ("rag-retrieval-evaluation", "rag-neural-reranking"),
             ("rag-neural-reranking", "rag-embedding-adaptation"),
             ("production-service-lifecycle", "lab-vllm-measurements"),
+            ("rag-end-to-end-evaluation", "rag-balanced-eval"),
+            ("rag-balanced-eval", "support-copilot"),
+            ("support-model-serving", "support-copilot"),
         ):
             assert required.index(before) < required.index(after), key
     assert not any(key.startswith("agents-") for key in tracks["applied-nlp"].required)
@@ -150,3 +170,23 @@ def test_release_eval_follows_service_practice_and_cloud_is_elective() -> None:
     route = tracks["applied-ai"].required
     assert route.index("production-service-lifecycle") < route.index("document-release-eval")
     assert all("document-cloud-rollback" not in track.required for track in tracks.values())
+
+
+def test_next_respects_order_manual_marks_and_review(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = repository(tmp_path)
+    path = root / "progress.md"
+    for content, expected in (
+        ("- [ ] second\n- [~] first", "[~] first"),
+        ("- [x] first", "Missing checklist entry"),
+        ("- [x] first\n- [ ] second", "check second"),
+        ("- [x] second\n- [x] first", "HUMAN REVIEW REQUIRED"),
+    ):
+        path.write_text(content, encoding="utf-8")
+        assert _main(["next", "route"], root, lambda command: 1) == 0
+        assert expected in capsys.readouterr().out
+        assert path.read_text(encoding="utf-8") == content
+    path.write_text("- [ ] first\n- [x] first", encoding="utf-8")
+    assert _main(["next", "route"], root, lambda command: 1) == 2
+    assert _main(["next", "missing"], root, lambda command: 1) == 2

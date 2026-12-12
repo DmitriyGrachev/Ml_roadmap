@@ -267,13 +267,110 @@ def tune_threshold(
         raise ValueError("threshold candidates required")
     for value in candidates:
         Config(min_score=value)
-    return max(
-        candidates,
-        key=lambda threshold: (
-            sum(objective(case, threshold) for case in dev) / len(dev),
-            threshold,
+    positives = [case for case in dev if not case["should_abstain"]]
+    negatives = [case for case in dev if case["should_abstain"]]
+    if not positives or not negatives:
+        raise ValueError("dev requires both answerable and unanswerable cases")
+
+    def key(threshold: float) -> tuple[float, float, float]:
+        sensitivity = sum(objective(case, threshold) for case in positives) / len(positives)
+        specificity = sum(objective(case, threshold) for case in negatives) / len(negatives)
+        return (sensitivity + specificity) / 2, sensitivity, threshold
+
+    return max(candidates, key=key)
+
+
+THRESHOLDS = (0.2, 0.35, 0.5, 0.65, 0.8)
+
+
+def decisions(gold: list[bool], predictions: list[str]) -> dict[str, Any]:
+    """Score answer vs refusal. Failed generation earns no credit in either class."""
+    positives = sum(gold)
+    negatives = len(gold) - positives
+    counts = {"true_answers": 0, "true_refusals": 0, "false_answers": 0, "false_refusals": 0}
+    failures = 0
+    for can_answer, status in zip(gold, predictions, strict=True):
+        if status == "answer":
+            counts["true_answers" if can_answer else "false_answers"] += 1
+        elif status == "no_answer":
+            counts["false_refusals" if can_answer else "true_refusals"] += 1
+        elif status in {"invalid_output", "provider_error"}:
+            failures += 1
+        else:
+            raise ValueError("unknown answer status")
+    if not gold:
+        raise ValueError("at least one observation required")
+    return {
+        **counts,
+        "answerable": positives,
+        "unanswerable": negatives,
+        "failures": failures,
+        "false_refusal_rate": counts["false_refusals"] / positives if positives else None,
+        "false_answer_rate": counts["false_answers"] / negatives if negatives else None,
+        "accuracy": (counts["true_answers"] + counts["true_refusals"]) / len(gold),
+        "balanced_accuracy": (
+            (counts["true_answers"] / positives + counts["true_refusals"] / negatives) / 2
+            if positives and negatives
+            else None
         ),
+    }
+
+
+def calibration(dev: list[dict[str, Any]], scores: dict[str, float | None]) -> dict[str, Any]:
+    """All candidates share the same top eligible cosine per dev query, before cutoff."""
+    ids = [row["case_id"] for row in dev]
+    if set(scores) != set(ids) or any(
+        score is not None
+        and (type(score) not in {int, float} or not -1.0 - 1e-12 <= score <= 1.0 + 1e-12)
+        for score in scores.values()
+    ):
+        raise ValueError("only dev scores in cosine range are allowed")
+
+    def predicts_answer(case: dict[str, Any], threshold: float) -> bool:
+        score = scores[case["case_id"]]
+        return score is not None and score >= threshold and not needs_clarification(case["query"])
+
+    selected = tune_threshold(
+        dev,
+        list(THRESHOLDS),
+        lambda case, threshold: float(predicts_answer(case, threshold) != case["should_abstain"]),
     )
+    gold = [not row["should_abstain"] for row in dev]
+    return {
+        "split": "dev",
+        "case_ids": ids,
+        "top_scores": scores,
+        "objective": "answerability_balanced_accuracy",
+        "candidates": list(THRESHOLDS),
+        "selected": selected,
+        "grid": [
+            {
+                "threshold": threshold,
+                **decisions(
+                    gold,
+                    ["answer" if predicts_answer(row, threshold) else "no_answer" for row in dev],
+                ),
+            }
+            for threshold in THRESHOLDS
+        ],
+    }
+
+
+def decision_report(
+    annotations: list[dict[str, Any]], rows: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Compare actual end-to-end decisions with the always-refuse policy on identical IDs."""
+    by_id = {row["case_id"]: row for row in rows}
+    result = {}
+    for split in ("dev", "holdout"):
+        selected = [case for case in annotations if case["split"] == split]
+        gold = [not row["should_abstain"] for row in selected]
+        statuses = [by_id[row["case_id"]]["answer"]["status"] for row in selected]
+        result[split] = {
+            "observed": decisions(gold, statuses),
+            "always_abstain": decisions(gold, ["no_answer"] * len(gold)),
+        }
+    return result
 
 
 def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -366,24 +463,16 @@ def run_live(
         query_by_id = dict(zip([row["case_id"] for row in cases], queries, strict=True))
         dev = [row for row in cases if row["split"] == "dev"]
 
-        def objective(case: dict[str, Any], threshold: float) -> float:
-            # Dev retrieval/policy objective; no gold labels enter the runtime ranker.
+        scores = {}
+        for case in dev:
             found = rank(
-                case, chunks, documents, query_by_id[case["case_id"]], Config(min_score=threshold)
+                case, chunks, documents, query_by_id[case["case_id"]], Config(min_score=-1.0)
             )
-            predicts_answer = bool(found) and not needs_clarification(case["query"])
-            return float(predicts_answer != case["should_abstain"])
-
-        threshold = tune_threshold(dev, [0.2, 0.35, 0.5, 0.65, 0.8], objective)
-        config = Config(min_score=threshold)
+            scores[case["case_id"]] = found[0][1] if found else None
+        receipt["tuning"] = calibration(dev, scores)
+        config = Config(min_score=receipt["tuning"]["selected"])
         receipt["config"] = asdict(config)
         receipt["config_sha256"] = digest(receipt["config"])
-        receipt["tuning"] = {
-            "split": "dev",
-            "case_ids": [row["case_id"] for row in dev],
-            "objective": "answerability_accuracy",
-            "candidates": [0.2, 0.35, 0.5, 0.65, 0.8],
-        }
         # Configuration is frozen before the heldout loop. Provider receives passages from rank().
         for row in cases:
             case_runner = (
@@ -405,6 +494,7 @@ def run_live(
             local.selected_model(response.json(), local.MODEL_DIGEST)
         receipt["identity_unchanged"] = True
         receipt["summary"] = summarize(receipt["cases"])
+        receipt["decisions"] = decision_report(cases, receipt["cases"])
         receipt["technical_status"] = "PASS"
     except (httpx.HTTPError, ValueError, RuntimeError, ImportError, OSError) as exc:
         receipt["error_type"] = type(exc).__name__
